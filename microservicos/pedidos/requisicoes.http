@@ -12,13 +12,39 @@ Content-Type: application/json
 GET http://localhost:3002/pedidos
 
 ### Criar pedido
-POST http://localhost:3002/produtos
+POST http://localhost:3002/pedidos
 Content-Type: application/json
 
 {
-  "nome": "Teclado",
-  "preco": 150
+  "cliente_id": 1,
+  "produtoId": 1,
+  "quantidade": 2
 }
 
-### Buscar pedido por ID
-GET http://localhost:3001/produtos
+### Buscar pedido por ID (use o _id retornado ao criar o pedido)
+GET http://localhost:3002/pedidos/COLE_AQUI_O_ID_DO_PEDIDO
+
+## Entregas do pedido (via Gateway)
+
+### Criar entrega para um pedido (use o _id retornado ao criar o pedido)
+POST http://localhost:3000/entregas
+Content-Type: application/json
+
+{
+  "pedido_id": "COLE_AQUI_O_ID_DO_PEDIDO",
+  "endereco": "Rua das Flores, 123 - Centro"
+}
+
+### Consultar a entrega de um pedido
+GET http://localhost:3000/entregas/pedido/COLE_AQUI_O_ID_DO_PEDIDO
+
+### Consultar entrega por ID
+GET http://localhost:3000/entregas/COLE_AQUI_O_ID_DA_ENTREGA
+
+### Atualizar status da entrega (PREPARANDO -> ENVIADO -> EM_TRANSITO -> ENTREGUE, ou CANCELADO)
+PUT http://localhost:3000/entregas/COLE_AQUI_O_ID_DA_ENTREGA/status
+Content-Type: application/json
+
+{
+  "status": "ENVIADO"
+}

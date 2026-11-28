@@ -36,3 +36,32 @@ Content-Type: application/json
   "nome": "sapatilha",
   "preco": 365
 }
+
+### verificar conexao com entregas
+GET http://localhost:3000/entregas
+
+### listar entregas por status
+GET http://localhost:3000/entregas?status=PREPARANDO
+
+### criando entrega (use o _id de um pedido existente)
+POST http://localhost:3000/entregas
+Content-Type: application/json
+
+{
+  "pedido_id": "COLE_AQUI_O_ID_DO_PEDIDO",
+  "endereco": "Rua das Flores, 123 - Centro"
+}
+
+### consultar entrega por id
+GET http://localhost:3000/entregas/COLE_AQUI_O_ID_DA_ENTREGA
+
+### consultar a entrega de um pedido
+GET http://localhost:3000/entregas/pedido/COLE_AQUI_O_ID_DO_PEDIDO
+
+### atualizar status da entrega (PREPARANDO -> ENVIADO -> EM_TRANSITO -> ENTREGUE, ou CANCELADO)
+PUT http://localhost:3000/entregas/COLE_AQUI_O_ID_DA_ENTREGA/status
+Content-Type: application/json
+
+{
+  "status": "ENVIADO"
+}
