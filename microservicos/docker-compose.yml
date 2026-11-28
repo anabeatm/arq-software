@@ -32,6 +32,19 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+  entregas:
+    build: ./entregas
+    ports:
+      - "3004:3004"
+    environment:
+      PORT: 3004
+      DATABASE_URL: ${MONGO_URL}
+      DB_NAME: entregas_db
+      PEDIDOS_URL: http://pedido:3002
+    depends_on:
+      pedido:
+        condition: service_started
+
   gateway:
     build: ./gateway
     ports:

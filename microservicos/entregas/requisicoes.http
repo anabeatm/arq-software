@@ -1,0 +1,39 @@
+## Entregas (via Gateway na porta 3000; direto no serviço use a porta 3004)
+
+### Listar entregas
+GET http://localhost:3000/entregas
+
+### Listar entregas filtrando por status
+GET http://localhost:3000/entregas?status=PREPARANDO
+
+### Cadastrar entrega (use o _id de um pedido existente)
+POST http://localhost:3000/entregas
+Content-Type: application/json
+
+{
+  "pedido_id": "COLE_AQUI_O_ID_DO_PEDIDO",
+  "endereco": "Rua das Flores, 123 - Centro"
+}
+
+### Consultar entrega por ID
+GET http://localhost:3000/entregas/COLE_AQUI_O_ID_DA_ENTREGA
+
+### Consultar a entrega de um pedido
+GET http://localhost:3000/entregas/pedido/COLE_AQUI_O_ID_DO_PEDIDO
+
+### Atualizar status (PREPARANDO -> ENVIADO -> EM_TRANSITO -> ENTREGUE, ou CANCELADO)
+PUT http://localhost:3000/entregas/COLE_AQUI_O_ID_DA_ENTREGA/status
+Content-Type: application/json
+
+{
+  "status": "ENVIADO"
+}
+
+### Cadastrar entrega com pedido inexistente (deve retornar 400)
+POST http://localhost:3000/entregas
+Content-Type: application/json
+
+{
+  "pedido_id": "000000000000000000000000",
+  "endereco": "Rua Teste, 1"
+}
