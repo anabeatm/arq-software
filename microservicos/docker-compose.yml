@@ -1,6 +1,6 @@
 services:
   produto:
-    build: ./produto
+    build: ./produtos
     ports:
       - "3001:3001"
     environment:
@@ -10,16 +10,14 @@ services:
         condition: service_healthy
 
   pedido:
-    build: ./pedido
+    build: ./pedidos
     ports:
       - "3002:3002"
     environment:
-      DATABASE_URL: postgres://postgres:postgres@postgres:5432/pedidos_db
+      DATABASE_URL: ${MONGO_URL}
       PRODUTOS_URL: http://produto:3001
       CLIENTES_URL: http://clientes:3003
     depends_on:
-      postgres:
-        condition: service_healthy
       produto:
         condition: service_started
       clientes:
