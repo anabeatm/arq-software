@@ -11,6 +11,8 @@ const PEDIDOS_URL = process.env.PEDIDOS_URL || "http://localhost:3002";
 
 const CLIENTES_URL = process.env.CLIENTES_URL || "http://localhost:3003";
 
+const ENTREGAS_URL = process.env.ENTREGAS_URL || "http://localhost:3004";
+
 app.use("/produtos", async (req, res) => {
   try {
     const resposta = await axios({
@@ -73,6 +75,29 @@ app.use("/clientes", async (req, res) => {
 
     return res.status(503).json({
       erro: "Serviço de Clientes indisponível",
+    });
+  }
+});
+
+app.use("/entregas", async (req, res) => {
+  try {
+    // A query string já vai em req.originalUrl, por isso não repassamos "params"
+    // (evita parâmetros duplicados como ?status=X&status=X).
+    const resposta = await axios({
+      method: req.method,
+      url: `${ENTREGAS_URL}${req.originalUrl}`,
+      data: req.body,
+      timeout: 5000,
+    });
+
+    res.status(resposta.status).json(resposta.data);
+  } catch (erro) {
+    if (erro.response) {
+      return res.status(erro.response.status).json(erro.response.data);
+    }
+
+    return res.status(503).json({
+      erro: "Serviço de Entregas indisponível",
     });
   }
 });

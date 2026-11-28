@@ -53,10 +53,12 @@ services:
       PRODUTOS_URL: http://produto:3001
       PEDIDOS_URL: http://pedido:3002
       CLIENTES_URL: http://clientes:3003
+      ENTREGAS_URL: http://entregas:3004
     depends_on:
       - produto
       - pedido
       - clientes
+      - entregas
 
   postgres:
     image: postgres:16-alpine
